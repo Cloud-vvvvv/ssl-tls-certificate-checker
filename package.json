@@ -1,0 +1,17 @@
+{
+    "name": "ssl-tls-certificate-checker",
+    "version": "0.1.0",
+    "description": "Bulk-check SSL/TLS certificates: expiry, issuer, SANs, protocol, chain and a 0-100 score per host.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "apify": "^3.0.0"
+    }
+}
