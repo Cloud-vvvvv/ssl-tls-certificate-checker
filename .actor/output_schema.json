@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of the SSL/TLS Certificate Checker",
+    "description": "One dataset item per host with certificate expiry, issuer, SANs, protocol, score and issues.",
+    "properties": {
+        "dataset": {
+            "type": "string",
+            "title": "Certificate results",
+            "description": "All checked hosts with verdict, score, days remaining, issuer, SANs and issues.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

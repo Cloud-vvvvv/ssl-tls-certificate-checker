@@ -1,0 +1,291 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "host": {
+                "type": "string",
+                "nullable": true,
+                "description": "Checked hostname (normalized, punycode for IDNs).",
+                "example": "example.com"
+            },
+            "port": {
+                "type": "integer",
+                "nullable": true,
+                "description": "Port the TLS connection was made to.",
+                "example": 443
+            },
+            "checkedAt": {
+                "type": "string",
+                "nullable": true,
+                "description": "ISO timestamp of the check.",
+                "example": "2026-12-15T00:00:00.000Z"
+            },
+            "reachable": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "Whether a TLS handshake completed and a certificate was read. Unreachable hosts are not charged.",
+                "example": true
+            },
+            "verdict": {
+                "type": "string",
+                "nullable": true,
+                "description": "valid | expiring_soon | expired | not_yet_valid | hostname_mismatch | untrusted | unreachable.",
+                "example": "valid"
+            },
+            "score": {
+                "type": "integer",
+                "nullable": true,
+                "description": "0-100 health score: validity window, chain trust, hostname match, protocol, key strength.",
+                "example": 97
+            },
+            "grade": {
+                "type": "string",
+                "nullable": true,
+                "description": "Letter grade derived from score (A/B/C/D/F).",
+                "example": "A"
+            },
+            "daysRemaining": {
+                "type": "integer",
+                "nullable": true,
+                "description": "Whole days until the certificate expires (negative if already expired).",
+                "example": 64
+            },
+            "validFrom": {
+                "type": "string",
+                "nullable": true,
+                "description": "Certificate not-before date (ISO).",
+                "example": "2026-10-01T00:00:00.000Z"
+            },
+            "validTo": {
+                "type": "string",
+                "nullable": true,
+                "description": "Certificate not-after / expiry date (ISO).",
+                "example": "2027-01-15T00:00:00.000Z"
+            },
+            "issuer": {
+                "type": "string",
+                "nullable": true,
+                "description": "Full issuer distinguished name.",
+                "example": "C=US, O=Let's Encrypt, CN=R3"
+            },
+            "issuerOrganization": {
+                "type": "string",
+                "nullable": true,
+                "description": "Issuing CA organization, if present.",
+                "example": "Let's Encrypt"
+            },
+            "subject": {
+                "type": "string",
+                "nullable": true,
+                "description": "Full subject distinguished name.",
+                "example": "CN=example.com"
+            },
+            "commonName": {
+                "type": "string",
+                "nullable": true,
+                "description": "Subject common name, if present.",
+                "example": "example.com"
+            },
+            "sans": {
+                "type": "array",
+                "nullable": true,
+                "description": "DNS subject alternative names on the certificate.",
+                "example": [
+                    "example.com",
+                    "www.example.com"
+                ]
+            },
+            "sanIps": {
+                "type": "array",
+                "nullable": true,
+                "description": "IP subject alternative names on the certificate.",
+                "example": []
+            },
+            "hostnameMatch": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "Whether the checked hostname matches the SANs (wildcard-aware).",
+                "example": true
+            },
+            "authorized": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "Whether the chain validates against the system trust store.",
+                "example": true
+            },
+            "selfSigned": {
+                "type": "boolean",
+                "nullable": true,
+                "description": "Whether the certificate is self-signed.",
+                "example": false
+            },
+            "protocol": {
+                "type": "string",
+                "nullable": true,
+                "description": "Negotiated TLS protocol version.",
+                "example": "TLSv1.3"
+            },
+            "cipher": {
+                "type": "string",
+                "nullable": true,
+                "description": "Negotiated cipher suite name.",
+                "example": "TLS_AES_256_GCM_SHA384"
+            },
+            "keyType": {
+                "type": "string",
+                "nullable": true,
+                "description": "Public key type: RSA or EC.",
+                "example": "EC"
+            },
+            "keyBits": {
+                "type": "integer",
+                "nullable": true,
+                "description": "Public key size in bits.",
+                "example": 256
+            },
+            "serialNumber": {
+                "type": "string",
+                "nullable": true,
+                "description": "Certificate serial number (hex).",
+                "example": "04A1B2C3"
+            },
+            "fingerprint256": {
+                "type": "string",
+                "nullable": true,
+                "description": "SHA-256 fingerprint of the leaf certificate.",
+                "example": "AA:BB:CC"
+            },
+            "chainLength": {
+                "type": "integer",
+                "nullable": true,
+                "description": "Number of certificates the server presented.",
+                "example": 3
+            },
+            "chain": {
+                "type": "array",
+                "nullable": true,
+                "description": "Presented chain, leaf first, with subject/issuer/dates/fingerprint per certificate.",
+                "example": []
+            },
+            "issues": {
+                "type": "array",
+                "nullable": true,
+                "description": "Plain-English problems found, empty when everything is healthy.",
+                "example": []
+            },
+            "error": {
+                "type": "object",
+                "nullable": true,
+                "description": "Handshake error {code, message} for unreachable hosts, otherwise null.",
+                "example": null
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "host",
+                    "port",
+                    "verdict",
+                    "score",
+                    "grade",
+                    "daysRemaining",
+                    "validTo",
+                    "issuerOrganization",
+                    "protocol",
+                    "issues"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "host": {
+                        "label": "Host",
+                        "format": "text"
+                    },
+                    "port": {
+                        "label": "Port",
+                        "format": "number"
+                    },
+                    "verdict": {
+                        "label": "Verdict",
+                        "format": "text"
+                    },
+                    "score": {
+                        "label": "Score",
+                        "format": "number"
+                    },
+                    "grade": {
+                        "label": "Grade",
+                        "format": "text"
+                    },
+                    "daysRemaining": {
+                        "label": "Days left",
+                        "format": "number"
+                    },
+                    "validTo": {
+                        "label": "Expires",
+                        "format": "date"
+                    },
+                    "issuerOrganization": {
+                        "label": "Issuer",
+                        "format": "text"
+                    },
+                    "protocol": {
+                        "label": "Protocol",
+                        "format": "text"
+                    },
+                    "issues": {
+                        "label": "Issues",
+                        "format": "array"
+                    }
+                }
+            }
+        },
+        "expiry": {
+            "title": "Expiry watch",
+            "transformation": {
+                "fields": [
+                    "host",
+                    "verdict",
+                    "daysRemaining",
+                    "validTo",
+                    "issuerOrganization",
+                    "fingerprint256"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "host": {
+                        "label": "Host",
+                        "format": "text"
+                    },
+                    "verdict": {
+                        "label": "Verdict",
+                        "format": "text"
+                    },
+                    "daysRemaining": {
+                        "label": "Days left",
+                        "format": "number"
+                    },
+                    "validTo": {
+                        "label": "Expires",
+                        "format": "date"
+                    },
+                    "issuerOrganization": {
+                        "label": "Issuer",
+                        "format": "text"
+                    },
+                    "fingerprint256": {
+                        "label": "SHA-256 fingerprint",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "title": "SSL/TLS Certificate Checker input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "hosts": {
+            "title": "Hosts (domains or URLs)",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Hosts to check. URLs and host:port are accepted and normalized automatically, e.g. https://shop.example.com or mail.example.com:993. Duplicates are removed; invalid entries are skipped and never charged.",
+            "prefill": [
+                "google.com",
+                "github.com",
+                "example.com"
+            ]
+        },
+        "port": {
+            "title": "Default port",
+            "type": "integer",
+            "description": "Port used when a host entry does not specify its own (443 for HTTPS, 993 for IMAPS, 465 for SMTPS...).",
+            "default": 443,
+            "minimum": 1,
+            "maximum": 65535
+        },
+        "expiryWarnDays": {
+            "title": "Expiry warning window (days)",
+            "type": "integer",
+            "description": "Certificates expiring within this many days get verdict \"expiring_soon\" and a score deduction.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 365
+        },
+        "concurrency": {
+            "title": "Concurrency",
+            "type": "integer",
+            "description": "How many hosts to check in parallel (1-50).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "timeoutMs": {
+            "title": "TLS handshake timeout (ms)",
+            "type": "integer",
+            "description": "Per-host connection and handshake timeout in milliseconds.",
+            "default": 8000,
+            "minimum": 1000,
+            "maximum": 30000
+        }
+    },
+    "required": [
+        "hosts"
+    ]
+}

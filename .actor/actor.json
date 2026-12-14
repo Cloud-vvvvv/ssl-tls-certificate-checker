@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "ssl-tls-certificate-checker",
+    "title": "SSL/TLS Certificate Checker — Expiry, Issuer, SANs & Score in Bulk",
+    "description": "Bulk-check SSL/TLS certificates for any list of hosts: days until expiry, issuer, SANs, hostname match, protocol and cipher, key strength, full chain, and a 0-100 score with plain-English issues. Built for expiry monitoring, agency client portfolios, and security audits. Unreachable hosts are never charged.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "dockerfile": "./Dockerfile",
+    "input": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "dataset": "./dataset_schema.json",
+    "environmentVariables": {},
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 256,
+        "timeoutSecs": 3600
+    }
+}
